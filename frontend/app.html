@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhisperInk — Cute Text Steganography</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1>WhisperInk</h1>
+        <p>Hide tiny secrets in plain sight</p>
+      </div>
+    </div>
+    <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">ZERO-WIDTH STEGANOGRAPHY</span>
+      <h2>Say something ordinary.<br><span>Hide something extraordinary.</span></h2>
+      <p>
+        Put a normal public message and a private message together.
+        WhisperInk converts the secret into invisible zero-width characters.
+      </p>
+      <div class="mini-chips">
+        <span>🔒 Private</span>
+        <span>🫥 Invisible</span>
+        <span>⚡ Instant</span>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="hide">✎ Hide Message</button>
+      <button class="tab" data-tab="reveal">◉ Reveal Message</button>
+    </div>
+
+    <section id="hidePanel" class="panel">
+      <div class="field-card">
+        <div class="field-head">
+          <label for="publicText">Public message</label>
+          <span id="publicCount">0 chars</span>
+        </div>
+        <textarea id="publicText" placeholder="Example: Hey! Are you free for coffee tomorrow?"></textarea>
+        <div class="file-upload">
+          <label for="publicFile">📁 Upload public text file (.txt)</label>
+          <input type="file" id="publicFile" accept=".txt,text/plain">
+          <small>Upload a text file to automatically fill the public message.</small>
+        </div>
+        <div class="helper">This is the text everyone can see.</div>
+      </div>
+
+      <div class="connector">＋</div>
+
+      <div class="field-card secret-card">
+        <div class="field-head">
+          <label for="secretText">Private message</label>
+          <span id="secretCount">0 chars</span>
+        </div>
+        <textarea id="secretText" placeholder="Type the secret message here..."></textarea>
+        <div class="password-field">
+    <label for="hidePassword">🔐 Encryption Password</label>
+
+    <input
+        type="password"
+        id="hidePassword"
+        placeholder="Create your password (minimum 8 characters)"
+        minlength="8"
+    />
+
+    <small>Remember this password. You will need it to reveal your message.</small>
+</div>
+        
+        <div class="helper">This message will be converted into invisible characters.</div>
+      </div>
+
+      <div class="action-row">
+        <button id="sampleBtn" class="secondary-btn">✨ Try a sample</button>
+        <button id="encodeBtn" class="primary-btn">🪄 Hide Secret</button>
+        <button id="clearBtn" class="ghost-btn">Clear</button>
+      </div>
+
+      <div id="encodeResult" class="result hidden">
+        <div class="result-title">Your encoded message is ready ✨</div>
+        <textarea id="encodedOutput" readonly></textarea>
+        <div class="result-actions">
+          <button id="copyBtn" class="primary-btn">📋 Copy encoded text</button>
+          <button id="downloadBtn" class="secondary-btn">↓ Save .txt</button>
+        </div>
+        <div id="copyStatus" class="status"></div>
+      </div>
+    </section>
+
+    
+<section id="revealPanel" class="panel hidden">
+  <div class="field-card">
+    <div class="field-head">
+      <label for="encodedInput">Paste encoded message</label>
+      <span id="encodedCount">0 chars</span>
+    </div>
+
+    <textarea id="encodedInput" placeholder="Paste the text containing the invisible secret here..."></textarea>
+    <div class="file-upload">
+      <label for="encodedFile">📁 Upload encoded text file (.txt)</label>
+      <input type="file" id="encodedFile" accept=".txt,text/plain">
+      <small>Upload a previously saved WhisperInk message.</small>
+    </div>
+
+    <div class="password-field">
+      <label for="revealPassword">🔓 Decryption Password</label>
+
+      <input
+        type="password"
+        id="revealPassword"
+        placeholder="Enter your encryption password"
+        autocomplete="current-password"
+      />
+
+      <small>Enter the same password you used while hiding the message.</small>
+    </div>
+
+    <div class="helper">
+      Visible text stays the same; hidden zero-width characters are extracted.
+    </div>
+  </div>
+
+  <div class="action-row">
+    <button id="revealBtn" class="primary-btn">👁 Reveal Secret</button>
+    <button id="clearRevealBtn" class="ghost-btn">Clear</button>
+  </div>
+
+  <div id="revealResult" class="result hidden">
+    <div class="result-title">Hidden message found 🔎</div>
+    <div id="decodedOutput" class="decoded-box"></div>
+    <button id="copyDecodedBtn" class="secondary-btn">📋 Copy secret</button>
+  </div>
+</section>
+
+    <section class="how-card">
+      <div class="how-icon">💡</div>
+      <div>
+        <h3>How does it work?</h3>
+        <p>
+          Your secret is converted to UTF-8 bytes, then to binary.
+          Each binary 0 becomes a Zero Width Space (U+200B), while 1 becomes
+          a Zero Width Joiner (U+200D). These invisible characters are stored
+          alongside the visible message.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      WhisperInk • Educational steganography demo • Keep your secrets responsible.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhisperInk | Hidden in Plain Sight</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #E7DDF5;
+            --section: #E2D6F0;
+            --card: #D9C9EE;
+            --soft: #CBBCE8;
+            --text: #604D80;
+            --muted: #75638D;
+            --border: #C4B4DD;
+            --purple: #BDA9DE;
+            --pink: #E8BFD2;
+            --accent-text: #604D80;
+            --nav-bg: rgba(231, 221, 245, 0.94);
+            --hero-glow: rgba(189, 169, 222, 0.28);
+            --shadow: 0 18px 45px rgba(96, 77, 128, 0.12);
+        }
+
+        body.dark {
+            --bg: #090b14;
+            --section: #0d1020;
+            --card: #121525;
+            --soft: #17152c;
+            --text: #f4f4fb;
+            --muted: #a3a3b8;
+            --border: rgba(167, 139, 250, 0.18);
+            --purple: #a78bfa;
+            --pink: #e879f9;
+            --accent-text: #c4b5fd;
+            --nav-bg: rgba(9, 11, 20, 0.94);
+            --hero-glow: rgba(139, 92, 246, 0.18);
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .nav-button {
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: linear-gradient(120deg, var(--purple), var(--pink));
+            color: #604D80 !important;
+            font-weight: 700;
+        }
+
+        body.dark .nav-button {
+            color: white !important;
+            background: linear-gradient(120deg, #8b5cf6, #c084fc);
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--card);
+            color: var(--text);
+            font-size: 21px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.08);
+            background: var(--soft);
+        }
+
+        .hero {
+            min-height: 620px;
+            padding: 110px 8% 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: radial-gradient(
+                circle at 80% 35%,
+                var(--hero-glow),
+                transparent 35%
+            );
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--accent-text);
+            border: 1px solid var(--border);
+            background: var(--soft);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.12;
+            margin-bottom: 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .primary-button, .secondary-button {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: linear-gradient(120deg, var(--purple), var(--pink));
+            color: #604D80;
+        }
+
+        body.dark .primary-button {
+            background: linear-gradient(120deg, #8b5cf6, #c084fc);
+            color: white;
+        }
+
+        .secondary-button {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .primary-button:hover, .secondary-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            width: 350px;
+            height: 350px;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: linear-gradient(145deg, var(--card), var(--soft));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .visual-icon {
+            font-size: 115px;
+            filter: drop-shadow(0 0 25px var(--hero-glow));
+        }
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        .about {
+            background: var(--section);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .about-content strong {
+            color: var(--accent-text);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-card, .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 26px;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .step-card:hover, .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--purple);
+        }
+
+        .step-number {
+            color: var(--accent-text);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .step-card h3, .feature-card h3 {
+            font-size: 19px;
+            margin: 15px 0 10px;
+        }
+
+        .step-card p, .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .features {
+            background: var(--section);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: var(--accent-text);
+            background: var(--soft);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .tech {
+            padding: 12px 22px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .contact {
+            text-align: center;
+            background:
+                radial-gradient(circle at center, var(--hero-glow), transparent 55%),
+                var(--section);
+        }
+
+        .contact p {
+            color: var(--muted);
+            margin: 15px auto 28px;
+            max-width: 600px;
+        }
+
+        .github-link {
+            display: inline-block;
+            min-width: 220px;
+            padding: 14px 24px;
+            border: 1px solid var(--purple);
+            border-radius: 9px;
+            color: var(--accent-text);
+            font-weight: 600;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .github-link:hover {
+            background: var(--purple);
+            color: #604D80;
+        }
+
+        body.dark .github-link:hover {
+            color: #090b14;
+        }
+
+        footer {
+            padding: 25px 8%;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 950px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-links a:not(.nav-button) {
+                display: none;
+            }
+
+            .theme-toggle {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 75px 6%;
+            }
+
+            .hero-visual {
+                width: 260px;
+                height: 260px;
+            }
+
+            .visual-icon {
+                font-size: 85px;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .steps, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#" class="logo">Whisper<span>Ink.</span></a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+
+            <button class="theme-toggle" id="themeBtn" type="button"
+                aria-label="Switch to dark mode" title="Switch theme">☾</button>
+
+            <a href="app.html" class="nav-button">Launch App ↗</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="tag">TEXT-BASED STEGANOGRAPHY</span>
+
+            <h1>
+                Your message.<br>
+                <span class="gradient-text">Invisible to the eye.</span>
+            </h1>
+
+            <p>
+                WhisperInk is a text-based steganography project that
+                hides secret information inside ordinary-looking text
+                using invisible Unicode characters. Because sometimes,
+                the best way to hide something is in plain sight.
+            </p>
+
+            <div class="buttons">
+                <a href="app.html" class="primary-button">
+                    Launch App →
+                </a>
+
+                <a href="#how-it-works" class="secondary-button">
+                    Discover How It Works
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-icon">👁️‍🗨️</div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="section-heading">
+            <span class="tag">ABOUT THE PROJECT</span>
+            <h2>What is <span class="gradient-text">WhisperInk?</span></h2>
+        </div>
+
+        <div class="about-content">
+            <p>
+                In the digital world, privacy is becoming increasingly
+                important. Traditional encryption protects the contents
+                of a message, but it does not necessarily hide the fact
+                that a secret message exists.
+                <br><br>
+                <strong>WhisperInk explores a different approach:
+                Steganography.</strong>
+                <br><br>
+                It embeds secret information inside normal text using
+                zero-width Unicode characters. These characters are
+                invisible during ordinary reading, allowing the text
+                to appear unchanged while carrying hidden information.
+            </p>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+        <div class="section-heading">
+            <span class="tag">THE PROCESS</span>
+            <h2>How Does It <span class="gradient-text">Work?</span></h2>
+            <p>
+                A simple look at how WhisperInk hides and retrieves
+                information.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <span class="step-number">STEP 01</span>
+                <h3>Enter Your Text</h3>
+                <p>
+                    Provide ordinary cover text and the secret message
+                    you want to hide.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">STEP 02</span>
+                <h3>Encode the Message</h3>
+                <p>
+                    The secret message is converted into binary data
+                    and represented using invisible Unicode characters.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">STEP 03</span>
+                <h3>Generate Hidden Text</h3>
+                <p>
+                    The invisible characters are embedded into the
+                    cover text to produce the steganographic text.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">STEP 04</span>
+                <h3>Reveal the Message</h3>
+                <p>
+                    The hidden characters can be extracted and decoded
+                    to recover the original secret message.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span class="tag">PROJECT CAPABILITIES</span>
+            <h2>What Makes It <span class="gradient-text">Interesting?</span></h2>
+            <p>
+                The project focuses on hidden communication and
+                understanding the security of invisible text.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🫥</div>
+                <h3>Invisible Encoding</h3>
+                <p>
+                    Uses zero-width Unicode characters to represent
+                    hidden binary information inside visible text.
+                </p>
+                <span class="status">Core Concept</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Password-Based Encryption</h3>
+                <p>
+                    Planned enhancement to encrypt secret messages
+                    before embedding them in cover text.
+                </p>
+                <span class="status">Planned Enhancement</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Document Support</h3>
+                <p>
+                    Planned support for hiding and extracting messages
+                    through text files and other document formats.
+                </p>
+                <span class="status">Planned Enhancement</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>Steganalysis</h3>
+                <p>
+                    Planned detection tools to identify suspicious
+                    zero-width characters and examine their patterns.
+                </p>
+                <span class="status">Planned Enhancement</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Easy Extraction</h3>
+                <p>
+                    Retrieve hidden information by decoding the
+                    invisible characters embedded in the text.
+                </p>
+                <span class="status">Core Concept</span>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Privacy Awareness</h3>
+                <p>
+                    Explore how invisible characters can carry
+                    information and why inspecting digital text matters.
+                </p>
+                <span class="status">Project Focus</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TECHNOLOGIES -->
+    <section id="technology">
+        <div class="section-heading">
+            <span class="tag">UNDER THE HOOD</span>
+            <h2>Technologies <span class="gradient-text">Used</span></h2>
+            <p>
+                The technologies behind the WhisperInk project.
+            </p>
+        </div>
+
+        <div class="tech-list">
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">HTML5</span>
+            <span class="tech">CSS3</span>
+            <span class="tech">JavaScript</span>
+            <span class="tech">Unicode</span>
+            <span class="tech">Steganography</span>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <span class="tag">LET'S CONNECT</span>
+
+        <h2>Interested in the <span class="gradient-text">Project?</span></h2>
+
+        <p>
+            Want to explore the project, understand its implementation,
+            or connect with the developer? Visit my GitHub profile.
+        </p>
+
+        <!-- ADD YOUR GITHUB PROFILE URL IN THE href BELOW -->
+        <a
+            href="YOUR_GITHUB_PROFILE_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="github-link"
+        >
+            Connect Through GitHub ↗
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 WhisperInk. A Text-Based Steganography Project.</p>
+        <p>Hidden in plain sight. Discovered through curiosity.</p>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById("themeBtn");
+        const THEME_KEY = "whisperink-theme";
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+
+            document.body.classList.toggle("dark", isDark);
+            themeBtn.textContent = isDark ? "☀" : "☾";
+
+            themeBtn.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
+
+            themeBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener("click", () => {
+            const newTheme = document.body.classList.contains("dark")
+                ? "light"
+                : "dark";
+
+            localStorage.setItem(THEME_KEY, newTheme);
+            applyTheme(newTheme);
+        });
+    </script>
+
+</body>
+</html>
+
