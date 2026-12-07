@@ -39,7 +39,7 @@ The Privacy & Security Analyzer separately examines text for potentially suspici
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/WhisperInk.git
+   git clone https://github.com/serenova118-tech/WhisperInk
    ```
 
 2. Navigate into the project:
